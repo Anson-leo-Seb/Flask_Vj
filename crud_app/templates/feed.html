@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Campus Confessions</title>
+</head>
+<body>
+
+<h1>Campus Confessions : )</h1>
+
+{% if not table_available %}
+
+    <p><strong>🚧 Confessions are currently disabled.</strong></p>
+    <p>Please wait for moderators to enable confessions.</p>
+
+    {% if session.admin %}
+        <a href="/enable">Enable Confessions</a> |
+        <a href="/logout">Logout</a>
+    {% else %}
+        <a href="/login">Moderator Login</a>
+    {% endif %}
+
+{% else %}
+
+    <form method="POST">
+        <textarea
+            name="message"
+            placeholder="Confess something anonymously..."
+            required></textarea><br><br>
+        <button type="submit">Post Confession</button>
+    </form>
+
+    <br>
+
+    {% if session.admin %}
+        <a href="/disable">Disable Confessions</a> |
+        <a href="/logout">Logout</a>
+    {% else %}
+        <a href="/login">Moderator Login</a>
+    {% endif %}
+
+    <hr>
+
+    {% for c in confessions %}
+        <p>{{ c.message }}</p>
+        <small>{{ c.created_at }}</small>
+
+        {% if session.admin %}
+            | <a href="/delete/{{ c.id }}">Delete</a>
+        {% endif %}
+
+        <hr>
+    {% endfor %}
+
+{% endif %}
+
+</body>
+</html> 
